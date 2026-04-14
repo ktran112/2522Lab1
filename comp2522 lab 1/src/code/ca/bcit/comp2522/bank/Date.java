@@ -10,6 +10,8 @@ package ca.bcit.comp2522.bank;
  */
 public class Date
 {
+    private static final int ZERO = 0;
+
     private static final int MIN_YEAR = 1800;
     private static final int EIGHTEENTH_CENTURY = 1800;
     private static final int NINETEENTH_CENTURY = 1900;
@@ -27,7 +29,7 @@ public class Date
 
     private static final int MONTHS_IN_YEAR = 12;
     private static final int DAYS_IN_WEEK = 7;
-    private static final int HELPER_FOUR = 4;
+    private static final int LEAP_YEAR_INTERVAL = 4;
 
     private static final int JANUARY = 1;
     private static final int FEBRUARY = 2;
@@ -42,52 +44,54 @@ public class Date
     private static final int NOVEMBER = 11;
     private static final int DECEMBER = 12;
 
-    private static final String MONDAY = "Monday";
-    private static final String TUESDAY = "Tuesday";
-    private static final String WEDNESDAY = "Wednesday";
-    private static final String THURSDAY = "Thursday";
-    private static final String FRIDAY = "Friday";
-    private static final String SATURDAY = "Saturday";
-    private static final String SUNDAY = "Sunday";
+
+    private static final String JANUARY_STRING = "January";
+    private static final String FEBRUARY_STRING = "February";
+    private static final String MARCH_STRING = "March";
+    private static final String APRIL_STRING = "April";
+    private static final String MAY_STRING = "May";
+    private static final String JUNE_STRING = "June";
+    private static final String JULY_STRING = "July";
+    private static final String AUGUST_STRING = "August";
+    private static final String SEPTEMBER_STRING = "September";
+    private static final String OCTOBER_STRING = "October";
+    private static final String NOVEMBER_STRING = "November";
+    private static final String DECEMBER_STRING = "December";
+
+    private static final String MONDAY_STRING = "Monday";
+    private static final String TUESDAY_STRING = "Tuesday";
+    private static final String WEDNESDAY_STRING = "Wednesday";
+    private static final String THURSDAY_STRING = "Thursday";
+    private static final String FRIDAY_STRING = "Friday";
+    private static final String SATURDAY_STRING = "Saturday";
+    private static final String SUNDAY_STRING = "Sunday";
 
     // These numbers are necessary for the getDayOfTheWeek() function.
-    private static final int JAN_CODE = 1;
-    private static final int FEB_CODE = 4;
-    private static final int MAR_CODE = 4;
-    private static final int APR_CODE = 0;
-    private static final int MAY_CODE = 2;
-    private static final int JUN_CODE = 5;
-    private static final int JUL_CODE = 0;
-    private static final int AUG_CODE = 3;
-    private static final int SEP_CODE = 6;
-    private static final int OCT_CODE = 1;
-    private static final int NOV_CODE = 4;
-    private static final int DEC_CODE = 6;
+    private static final int JAN_ALGORITHM_CODE = 1;
+    private static final int FEB_ALGORITHM_CODE = 4;
+    private static final int MAR_ALGORITHM_CODE = 4;
+    private static final int APR_ALGORITHM_CODE = 0;
+    private static final int MAY_ALGORITHM_CODE = 2;
+    private static final int JUN_ALGORITHM_CODE = 5;
+    private static final int JUL_ALGORITHM_CODE = 0;
+    private static final int AUG_ALGORITHM_CODE = 3;
+    private static final int SEP_ALGORITHM_CODE = 6;
+    private static final int OCT_ALGORITHM_CODE = 1;
+    private static final int NOV_ALGORITHM_CODE = 4;
+    private static final int DEC_ALGORITHM_CODE = 6;
+    private static final int MON_ALGORITHM_CODE = 2;
+    private static final int TUE_ALGORITHM_CODE = 3;
+    private static final int WED_ALGORITHM_CODE = 4;
+    private static final int THU_ALGORITHM_CODE = 5;
+    private static final int FRI_ALGORITHM_CODE = 6;
+    private static final int SAT_ALGORITHM_CODE = 0;
+    private static final int SUN_ALGORITHM_CODE = 1;
+    private static final int EIGHTEENTH_CENTURY_ALGORITHM_CODE = 2;
+    private static final int NINETEENTH_CENTURY_ALGORITHM_CODE = 0;
+    private static final int TWENTIETH_CENTURY_ALGORITHM_CODE = 6;
 
-    // These numbers are necessary for the getDayOfTheWeek() function.
-    private static final int MONDAY_CODE = 2;
-    private static final int TUESDAY_CODE = 3;
-    private static final int WEDNESDAY_CODE = 4;
-    private static final int THURSDAY_CODE = 5;
-    private static final int FRIDAY_CODE = 6;
-    private static final int SATURDAY_CODE = 0;
-    private static final int SUNDAY_CODE = 1;
-
-    // These numbers are necessary for the getDayOfTheWeek() function.
-    private static final int EIGHTEENTH_CENTURY_CODE = 2;
-    private static final int NINETEENTH_CENTURY_CODE = 0;
-    private static final int TWENTIETH_CENTURY_CODE = 6;
-
-    private static final int LEAP_YEAR_DIVISOR = 4;
-
-    /*
-     * "Century Exemption" refers to the fact that every turn of the century (Ex. 1800, 1900)
-     * is not a leap year
-     */
     private static final int LEAP_YEAR_CENTURY_EXEMPTION = 100;
-
-    // "Four Century Divisor" refers to the fact that for every year that is a multiple of 400 is a leap year.
-    private static final int LEAP_YEAR_FOUR_CENTURY_DIVISOR = 400;
+    private static final int LEAP_YEAR_FOUR_CENTURY_EXEMPTION = 400;
 
     private static final int YYMMDD_FORMATTER = 10;
     private static final int NO_REMAINDER = 0;
@@ -97,7 +101,8 @@ public class Date
     private final int day;
 
     /**
-     * This constructs the Date object. Will not create an object if the date is invalid (Does not exist in the Gregorian Calendar).
+     * This constructs a date, with a year, month, and day
+     *
      * @param year the year
      * @param month the month
      * @param day the day
@@ -107,8 +112,8 @@ public class Date
                 final int day)
     {
         validateYear(year);
-        validateMonth(month);        // Month cannot be lesser than MIN_MONTH and greater than CURRENT_MONTH.
-        validateDay(day);            // Day cannot be lesser than MIN_DAY and greater than the maximum day based off the month.
+        validateMonth(month);
+        validateDay(day);
 
         this.year = year;
         this.month = month;
@@ -120,8 +125,10 @@ public class Date
      * Constraints
      * - Year cannot be lesser than minimum year
      * - Year cannot be greater than maximum year
+     *
+     * @param year to be validated
      */
-    private final void validateYear(final int year)
+    private static final void validateYear(final int year)
     {
         if (year < MIN_YEAR ||
             year > CURRENT_YEAR)
@@ -136,8 +143,10 @@ public class Date
      * Constraints
      * - Month cannot be lesser than minimum month
      * - Month cannot be greater than maximum month
+     *
+     * @param month to be validated
      */
-    private final void validateMonth(final int month)
+    private static final void validateMonth(final int month)
     {
         if (month < MIN_MONTH ||
             month > MAX_MONTH)
@@ -153,12 +162,14 @@ public class Date
      * - Day cannot be lesser than minimum day
      * - Day cannot be greater than maximum day
      * - If February, cannot be greater than February's max day
+     *
+     * @param day to be validated
      */
     private final void validateDay(final int day)
     {
         if (day < MIN_DAY ||
             isStandardMonth() && day > STANDARD_DAYS_IN_MONTH ||
-            isMaximalMonth() && day > MAX_DAYS_IN_MONTH ||
+            isMaxDayMonth() && day > MAX_DAYS_IN_MONTH ||
             this.month == FEBRUARY && day > getFebruaryMaxDay())
 
         {
@@ -168,6 +179,7 @@ public class Date
 
     /**
      * Provides the year.
+     *
      * @return year
      */
     public final int getYear()
@@ -177,6 +189,7 @@ public class Date
 
     /**
      * Provides the month in its numerical value.
+     *
      * @return month as a number
      */
     public final int getMonthNumerical()
@@ -186,106 +199,72 @@ public class Date
     
     /**
      * Provides the month as its name
+     *
      * @return month name
      */
     public final String getMonth()
     {
         if (this.month == JANUARY)
-
         {
-            return "January";
+            return JANUARY_STRING;
+        }
+
+        else if (this.month == FEBRUARY)
+        {
+            return FEBRUARY_STRING;
+        }
+
+        else if (this.month == MARCH)
+        {
+            return MARCH_STRING;
+        }
+
+        else if (this.month == APRIL)
+        {
+            return APRIL_STRING;
+        }
+
+        else if (this.month == MAY)
+        {
+            return MAY_STRING;
+        }
+
+        else if (this.month == JUNE)
+        {
+            return JUNE_STRING;
+        }
+
+        else if (this.month == JULY)
+        {
+            return JULY_STRING;
+        }
+
+        else if (this.month == AUGUST)
+        {
+            return AUGUST_STRING;
+        }
+
+        else if (this.month == SEPTEMBER)
+        {
+            return SEPTEMBER_STRING;
+        }
+
+        else if (this.month == OCTOBER)
+        {
+            return OCTOBER_STRING;
+        }
+
+        else if (this.month == NOVEMBER)
+        {
+            return NOVEMBER_STRING;
+        }
+
+        else if (this.month == DECEMBER)
+        {
+            return DECEMBER_STRING;
         }
 
         else
-
-        if (this.month == FEBRUARY)
-
-        {
-            return "February";
-        }
-
-        else
-
-        if (this.month == MARCH)
-
-        {
-            return "March";
-        }
-
-        else
-
-        if (this.month == APRIL)
-
-        {
-            return "April";
-        }
-
-        else
-
-        if (this.month == MAY)
-
-        {
-            return "May";
-        }
-
-        else
-
-        if (this.month == JUNE)
-
-        {
-            return "June";
-        }
-
-        else
-
-        if (this.month == JULY)
-
-        {
-            return "July";
-        }
-
-        else
-
-        if (this.month == AUGUST)
-
-        {
-            return "August";
-        }
-
-        else
-
-        if (this.month == SEPTEMBER)
-
-        {
-            return "September";
-        }
-
-        else
-
-        if (this.month == OCTOBER)
-
-        {
-            return "October";
-        }
-
-        else
-
-        if (this.month == NOVEMBER)
-
-        {
-            return "November";
-        }
-
-        else
-
-        if (this.month == DECEMBER)
-
-        {
-            return "December";
-        }
-
-        else
-
         {
             throw new IllegalStateException("Month is invalid. Cannot return month name");
         }
@@ -293,6 +272,7 @@ public class Date
 
     /**
      * Provides the day of the month.
+     *
      * @return day
      */
     public final int getDay()
@@ -303,18 +283,21 @@ public class Date
 
     /**
      * Checks if the year is a leap year.
+     *
      * @return boolean of if the year is a leap year
      */
     public final boolean isLeapYear()
     {
-        return (this.year % LEAP_YEAR_FOUR_CENTURY_DIVISOR == NO_REMAINDER ||
-                this.year % LEAP_YEAR_DIVISOR == NO_REMAINDER &&
+        return (this.year % LEAP_YEAR_FOUR_CENTURY_EXEMPTION == NO_REMAINDER ||
+                this.year % LEAP_YEAR_INTERVAL == NO_REMAINDER &&
                 this.year % LEAP_YEAR_CENTURY_EXEMPTION != NO_REMAINDER);
     }
     
     /**
-     * Checks whether the month current month is a standard month, meaning if the month has the second-greatest amount of days for a month.
-     * @return if the month is a standard month
+     * Checks whether the month current month is a standard-day month,
+     * meaning if the month has the second-greatest amount of days for a month.
+     *
+     * @return if the month is a standard-day month
      */
     public final boolean isStandardMonth()
     {
@@ -325,16 +308,18 @@ public class Date
     }
     
     /**
-     * Checks whether the month current month is a maximal month, meaning if the month has the greatest amount of days for a month.
-     * @return if the month is a maximal month
+     * Checks whether the month current month is a max-day month,
+     * meaning if the month has the greatest amount of days for a month.
+     * @return if the month is a max-day month
      */
-    public final boolean isMaximalMonth()
+    public final boolean isMaxDayMonth()
     {
         return !isStandardMonth() && this.month != FEBRUARY;
     }
     
     /**
      * Provides a string version of the full date in YYYY-MM-DD format
+     *
      * @return formatted date
      */
     public String getYYYYMMDD()
@@ -364,101 +349,80 @@ public class Date
 
     /**
      * Provides the day of the week.
+     *
      * @return day of the week
      */
     public final String getDayOfTheWeek()
     {
-        // Required variables for the algorithm to work.
         final int centuryCode;
-        final int yearLastTwoDigitsOnly;
-        final int quotientOfTwelves;
-        final int remainderOfTwelves;
-        final int quotientOfFours;
+        final int yearWithinCentury;
+        final int yearOverMonthsQuotient;
+        final int yearOverMonthsRemainder;
+        final int remainderOverLeapIntervalQuotient;
         final int dayOfMonth;
         final int monthCode;
-        final int sumOfTheFormers;
-        final int remainderOfSevens;
+        final int algorithmSum;
+        final int dayOfWeekCode;
 
-        centuryCode = getCenturyCode();                             // Get the century code for the current year.
+        centuryCode = getCenturyCode();                                                     // Get the century code for the current year.
 
-        yearLastTwoDigitsOnly = this.year - getNthCentury();        // Take the last two digits of the year.
+        yearWithinCentury = this.year - getNthCentury();                                    // Take the last two digits of the year.
 
-        quotientOfTwelves = yearLastTwoDigitsOnly / MONTHS_IN_YEAR;  // Divide the last two digits by months of the year and get the quotient.
+        yearOverMonthsQuotient = yearWithinCentury / MONTHS_IN_YEAR;                        // Divide the last two digits by months of the year and get the quotient.
 
-        remainderOfTwelves = yearLastTwoDigitsOnly % MONTHS_IN_YEAR; // Get the remainder when the last two digits are divided by months of the year.
+        yearOverMonthsRemainder = yearWithinCentury % MONTHS_IN_YEAR;                       // Get the remainder when the last two digits are divided by months of the year.
 
-        quotientOfFours = remainderOfTwelves / HELPER_FOUR;         // Divide the remainder by 4 and get the quotient.
+        remainderOverLeapIntervalQuotient = yearOverMonthsRemainder / LEAP_YEAR_INTERVAL;   // Divide the remainder by LEAP_YEAR_INTERVAL and get the quotient.
 
         dayOfMonth = this.day;
 
-        monthCode = getMonthCode(); // Get the month code for the current month.
+        monthCode = getMonthCode();                                                         // Get the month code for the current month.
 
-        sumOfTheFormers = centuryCode // Sum all the values.
-                + quotientOfTwelves
-                + remainderOfTwelves
-                + quotientOfFours
+        algorithmSum = centuryCode                                                          // Sum all the values.
+                + yearOverMonthsQuotient
+                + yearOverMonthsRemainder
+                + remainderOverLeapIntervalQuotient
                 + dayOfMonth
                 + monthCode;
 
-        remainderOfSevens = sumOfTheFormers % DAYS_IN_WEEK;          // Calculate the remainder when the sum is divided by 7.
+        dayOfWeekCode = algorithmSum % DAYS_IN_WEEK;                                        // Calculate the remainder when the sum is divided by DAYS_IN_WEEK.
 
-        // Match the remainder to the corresponding day of the week.
-        if (remainderOfSevens == MONDAY_CODE)
-
+        if (dayOfWeekCode == MON_ALGORITHM_CODE)
         {
-            return MONDAY;
+            return MONDAY_STRING;
+        }
+
+        else if (dayOfWeekCode == TUE_ALGORITHM_CODE)
+        {
+            return TUESDAY_STRING;
+        }
+
+        else if (dayOfWeekCode == WED_ALGORITHM_CODE)
+        {
+            return WEDNESDAY_STRING;
+        }
+
+        else if (dayOfWeekCode == THU_ALGORITHM_CODE)
+        {
+            return THURSDAY_STRING;
+        }
+
+        else if (dayOfWeekCode == FRI_ALGORITHM_CODE)
+        {
+            return FRIDAY_STRING;
+        }
+
+        else if (dayOfWeekCode == SAT_ALGORITHM_CODE)
+        {
+            return SATURDAY_STRING;
+        }
+
+        else if (dayOfWeekCode == SUN_ALGORITHM_CODE)
+        {
+            return SUNDAY_STRING;
         }
 
         else
-
-        if (remainderOfSevens == TUESDAY_CODE)
-
-        {
-            return TUESDAY;
-        }
-
-        else
-
-        if (remainderOfSevens == WEDNESDAY_CODE)
-
-        {
-            return WEDNESDAY;
-        }
-
-        else
-
-        if (remainderOfSevens == THURSDAY_CODE)
-
-        {
-            return THURSDAY;
-        }
-
-        else
-
-        if (remainderOfSevens == FRIDAY_CODE)
-
-        {
-            return FRIDAY;
-        }
-
-        else
-
-        if (remainderOfSevens == SATURDAY_CODE)
-
-        {
-            return SATURDAY;
-        }
-
-        else
-
-        if (remainderOfSevens == SUNDAY_CODE)
-
-        {
-            return SUNDAY;
-        }
-
-        else
-
         {
             throw new IllegalStateException("Cannot determine day of week.");
         }
@@ -466,11 +430,12 @@ public class Date
 
     /**
      * Provides a date formatted in: weekday, month day, year.
+     *
      * @return formatted date
      */
     public final String getFormattedDate()
     {
-        StringBuilder formatter;
+        final StringBuilder formatter;
 
         formatter = new StringBuilder();
 
@@ -484,105 +449,70 @@ public class Date
 
         return formatter.toString();
     }
-    
+
     private final int getMonthCode()
     {
         if (this.month == JANUARY)
-
         {
-            return JAN_CODE;
+            return JAN_ALGORITHM_CODE;
+        }
+
+        else if (this.month == FEBRUARY)
+        {
+            return FEB_ALGORITHM_CODE;
+        }
+
+        else if (this.month == MARCH)
+        {
+            return MAR_ALGORITHM_CODE;
+        }
+
+        else if (this.month == APRIL)
+        {
+            return APR_ALGORITHM_CODE;
+        }
+
+        else if (this.month == MAY)
+        {
+            return MAY_ALGORITHM_CODE;
+        }
+
+        else if (this.month == JUNE)
+        {
+            return JUN_ALGORITHM_CODE;
+        }
+
+        else if (this.month == JULY)
+        {
+            return JUL_ALGORITHM_CODE;
+        }
+
+        else if (this.month == AUGUST)
+        {
+            return AUG_ALGORITHM_CODE;
+        }
+
+        else if (this.month == SEPTEMBER)
+        {
+            return SEP_ALGORITHM_CODE;
+        }
+
+        else if (this.month == OCTOBER)
+        {
+            return OCT_ALGORITHM_CODE;
+        }
+
+        else if (this.month == NOVEMBER)
+        {
+            return NOV_ALGORITHM_CODE;
+        }
+
+        else if (this.month == DECEMBER)
+        {
+            return DEC_ALGORITHM_CODE;
         }
 
         else
-
-        if (this.month == FEBRUARY)
-
-        {
-            return FEB_CODE;
-        }
-
-        else
-
-        if (this.month == MARCH)
-
-        {
-            return MAR_CODE;
-        }
-
-        else
-
-        if (this.month == APRIL)
-
-        {
-            return APR_CODE;
-        }
-
-        else
-
-        if (this.month == MAY)
-
-        {
-            return MAY_CODE;
-        }
-
-        else
-
-        if (this.month == JUNE)
-
-        {
-            return JUN_CODE;
-        }
-
-        else
-
-        if (this.month == JULY)
-
-        {
-            return JUL_CODE;
-        }
-
-        else
-
-        if (this.month == AUGUST)
-
-        {
-            return AUG_CODE;
-        }
-
-        else
-
-        if (this.month == SEPTEMBER)
-
-        {
-            return SEP_CODE;
-        }
-
-        else
-
-        if (this.month == OCTOBER)
-
-        {
-            return OCT_CODE;
-        }
-
-        else
-
-        if (this.month == NOVEMBER)
-
-        {
-            return NOV_CODE;
-        }
-
-        else
-
-        if (this.month == DECEMBER)
-
-        {
-            return DEC_CODE;
-        }
-
-        else
-
         {
             throw new IllegalStateException("Month range is invalid. Cannot provide month code");
         }
@@ -591,32 +521,24 @@ public class Date
     private final int getCenturyCode()
     {
         if (this.year - EIGHTEENTH_CENTURY < CENTURY &&
-            this.year - EIGHTEENTH_CENTURY >= 0)
-
+                this.year - EIGHTEENTH_CENTURY >= ZERO)
         {
-            return EIGHTEENTH_CENTURY_CODE;
+            return EIGHTEENTH_CENTURY_ALGORITHM_CODE;
+        }
+
+        else if (this.year - NINETEENTH_CENTURY < CENTURY &&
+                this.year - NINETEENTH_CENTURY >= ZERO)
+        {
+            return NINETEENTH_CENTURY_ALGORITHM_CODE;
+        }
+
+        else if (this.year - TWENTIETH_CENTURY < CENTURY &&
+                this.year - TWENTIETH_CENTURY >= ZERO)
+        {
+            return TWENTIETH_CENTURY_ALGORITHM_CODE;
         }
 
         else
-
-        if (this.year - NINETEENTH_CENTURY < CENTURY &&
-            this.year - NINETEENTH_CENTURY >= 0)
-
-        {
-            return NINETEENTH_CENTURY_CODE;
-        }
-
-        else
-
-        if (this.year - TWENTIETH_CENTURY < CENTURY &&
-            this.year - TWENTIETH_CENTURY >= 0)
-
-        {
-            return TWENTIETH_CENTURY_CODE;
-        }
-
-        else
-
         {
             throw new IllegalStateException("Year range is invalid. Cannot provide century code");
         }
@@ -625,32 +547,24 @@ public class Date
     private final int getNthCentury()
     {
         if (this.year - EIGHTEENTH_CENTURY < CENTURY &&
-            this.year - EIGHTEENTH_CENTURY >= 0)
-
+                this.year - EIGHTEENTH_CENTURY >= ZERO)
         {
             return EIGHTEENTH_CENTURY;
         }
 
-        else
-
-        if (this.year - NINETEENTH_CENTURY < CENTURY &&
-            this.year - NINETEENTH_CENTURY >= 0)
-
+        else if (this.year - NINETEENTH_CENTURY < CENTURY &&
+                this.year - NINETEENTH_CENTURY >= ZERO)
         {
             return NINETEENTH_CENTURY;
         }
 
-        else
-
-        if (this.year - TWENTIETH_CENTURY < CENTURY &&
-            this.year - TWENTIETH_CENTURY >= 0)
-
+        else if (this.year - TWENTIETH_CENTURY < CENTURY &&
+                this.year - TWENTIETH_CENTURY >= ZERO)
         {
             return TWENTIETH_CENTURY;
         }
 
         else
-
         {
             throw new IllegalStateException("Year range is invalid. Cannot provide century.");
         }
@@ -664,15 +578,9 @@ public class Date
         }
 
         else
-
         {
             return MAX_DAY_FEB;
         }
     }
-
-
-
-
-
 }
 

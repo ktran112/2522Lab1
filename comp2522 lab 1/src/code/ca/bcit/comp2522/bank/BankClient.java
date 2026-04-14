@@ -1,14 +1,10 @@
 package ca.bcit.comp2522.bank;
 
 /**
- * This class represents a client of the bank.
- * Keeps details of the client, such as date of birth, clientID, and more.
- * @author Kiet Tran
- * @version 1.0
+ * Represents a client of the bank.
  */
 public class BankClient
 {
-
     private static final int MIN_CHARACTER_ID = 6;
     private static final int MAX_CHARACTER_ID = 7;
 
@@ -18,15 +14,14 @@ public class BankClient
     private final Date signupDate;
     private final String clientID;
 
-
-
     /**
-     * This constructs the BankClient object. Acts as the master constructor.
-     * @param fullName first and last name
-     * @param birthDate date of birth
-     * @param deathDate date of death if applicable
-     * @param signupDate date of signup
-     * @param clientID the ID that differentiates clients
+     * Constructs a BankClient with all fields including an optional death date.
+     *
+     * @param fullName the first and last name of the client
+     * @param birthDate the date of birth of the client
+     * @param deathDate the date of death of the client, or null if still alive
+     * @param signupDate the date the client signed up
+     * @param clientID the unique identifier for the client
      */
     public BankClient(final Name fullName,
                       final Date birthDate,
@@ -43,18 +38,16 @@ public class BankClient
         this.birthDate = birthDate;
         this.signupDate = signupDate;
         this.clientID = clientID;
-
         this.deathDate = deathDate;
     }
 
-
-
     /**
-     * Alternative constructor for BankClient object that omits the death date
-     * @param fullName first and last name
-     * @param birthDate date of birth
-     * @param signupDate date of signup
-     * @param clientID the ID that differentiates clients
+     * Constructs a BankClient with no death date.
+     *
+     * @param fullName the first and last name of the client
+     * @param birthDate the date of birth of the client
+     * @param signupDate the date the client signed up
+     * @param clientID the unique identifier for the client
      */
     public BankClient(final Name fullName,
                       final Date birthDate,
@@ -64,84 +57,74 @@ public class BankClient
         this(fullName, birthDate, null, signupDate, clientID);
     }
 
-
-
-    /* Validator method for full name.
-     * Constraints
-     * - Cannot be null
-     * @param fullName the name to be validated
+    /*
+     * Validates the full name.
+     * Constraints:
+     *  - Cannot be null
+     *
+     * @param fullName to be validated
      */
     private final void validateFullName(final Name fullName)
     {
-        // Checks if the name of the client is null
         if (fullName == null)
-
         {
-            throw new IllegalArgumentException("Name is null"); // If the name is null, then an error is thrown
+            throw new IllegalArgumentException("Name is null");
         }
     }
 
-
-
-    /* Validator method for birthdate.
-     * Constraints
-     * - Cannot be null
-     * @param birthDate birth date to be validated
+    /*
+     * Validates the birth date.
+     * Constraints:
+     *  - Cannot be null
+     *
+     * @param birthDate to be validated
      */
     private final void validateBirthDate(final Date birthDate)
     {
-        // Checks if the birthdate of the client is null
         if (birthDate == null)
-
         {
-            throw new IllegalArgumentException("Birth Date is null"); // If the birthdate is null, then an error is thrown
+            throw new IllegalArgumentException("Birth Date is null");
         }
     }
 
-
-
-    /* Validator method for client ID.
-     * Constraints
-     * - Cannot be null
-     * - Cannot be lesser than 6
-     * - Cannot be greater than 7
-     * @param clientID the client ID to be validated
+    /*
+     * Validates the client ID.
+     * Constraints:
+     *  - Cannot be null
+     *  - Cannot be lesser than MIN_CHARACTER_ID
+     *  - Cannot be greater than MAX_CHARACTER_ID
+     *
+     * @param clientID to be validated
      */
     private final void validateClientID(final String clientID)
     {
-        // Checks if the client ID is null or if it does not follow character amount restrictions
         if (clientID == null ||
-            clientID.length() < MIN_CHARACTER_ID ||
-            clientID.length() > MAX_CHARACTER_ID)
-
+                clientID.length() < MIN_CHARACTER_ID ||
+                clientID.length() > MAX_CHARACTER_ID)
         {
-            throw new IllegalArgumentException("Client ID is not within the required length or is null"); // If the client ID is either not the correct length or null, then an error is thrown
+            throw new IllegalArgumentException("Client ID is not within the required length or is null");
         }
     }
 
-
-
     /*
-     * Validator method for signup.
-     * Constraints
-     * - Cannot be null
-     * @param signupDate the signup date to be validated
+     * Validates the signup date.
+     * Constraints:
+     *  - Cannot be null
+     *
+     * @param signupDate to be validated
      */
     private final void validateSignupDate(final Date signupDate)
     {
-        // Checks if the signup date is null
         if (signupDate == null)
-
         {
-            throw new IllegalArgumentException("Signup date is null"); // If the signup date is null, then an error is thrown
+            throw new IllegalArgumentException("Signup date is null");
         }
     }
 
-
-
     /**
-     * Provides the Name object.
-     * @return Name object
+     * Returns the Name object of the client.
+     *
+     * @return the client's Name
      */
     public final Name getName()
     {
@@ -149,8 +132,9 @@ public class BankClient
     }
 
     /**
-     * Provides the Date object of the death date.
-     * @return death date
+     * Returns the death date of the client.
+     *
+     * @return the death date, or null if the client is still alive
      */
     public final Date getDeathDate()
     {
@@ -158,23 +142,29 @@ public class BankClient
     }
 
     /**
-     * Provides the Date object of the signup date.
-     * @return signup date
+     * Returns the signup date of the client.
+     *
+     * @return the signup date
      */
     public final Date getSignupDate()
     {
         return this.signupDate;
     }
 
-
+    /**
+     * Returns the birth date of the client.
+     *
+     * @return the birth date
+     */
     public final Date getBirthDate()
     {
         return this.birthDate;
     }
 
     /**
-     * Provides the client ID.
-     * @return client ID
+     * Returns the client ID.
+     *
+     * @return the client ID string
      */
     public final String getClientID()
     {
@@ -182,34 +172,26 @@ public class BankClient
     }
 
     /**
-     * Checks whether the client is still alive.
-     * @return alive status (true or false)
+     * Returns whether the client is still alive.
+     *
+     * @return true if the client has no death date, false otherwise
      */
     public final boolean isAlive()
     {
         final boolean alive;
 
-        if (this.deathDate == null)
-
-        {
-            alive = true;
-        }
-
-        else
-
-        {
-            alive = false;
-        }
+        alive = this.deathDate == null;
 
         return alive;
     }
 
     /**
-     * Creates a statement regarding the client's name, mortality status, and signup date.
-     * @return full statement
+     * Returns a formatted statement describing the client's name, ID, mortality status, and signup date.
+     *
+     * @return the full client details as a string
      */
-    public final String getDetails() {
-
+    public final String getDetails()
+    {
         final StringBuilder statementParser;
         final String fullName;
         final String clientIDStatement;
@@ -224,13 +206,11 @@ public class BankClient
         clientIDStatement = " client " + this.clientID;
 
         if (isAlive())
-
         {
             mortalityStatement = " (alive) ";
         }
 
         else
-
         {
             mortalityStatement = " (died on " + this.deathDate.getFormattedDate() + ") ";
         }
@@ -245,43 +225,5 @@ public class BankClient
         fullStatement = statementParser.toString();
 
         return fullStatement;
-
- /*
-
- // This is the old version of getDetails()
-
-    /**
-     * Creates a statement regarding the client's name, mortality status, and date of birth.
-     * @return full statement
-     /
-    public final String getDetails()
-    {
-        final StringBuilder statementParser;
-        final String mortalityStatus;
-        final String birthStatement;
-        final String fullStatement;
-
-        if (isAlive())
-        {
-            mortalityStatus = " (alive) ";
-        } else
-        {
-            mortalityStatus = " (died on " + deathDate.toString() + ") ";
-        }
-
-        birthStatement = "was born on " + birthDate.toString() + "!";
-
-        statementParser = new StringBuilder();
-        statementParser.append(this.fullName);
-        statementParser.append(mortalityStatus);
-        statementParser.append(birthStatement);
-
-        fullStatement = statementParser.toString();
-
-        return fullStatement;
     }
-
- */
-    }
-
 }

@@ -30,6 +30,7 @@ public class BankAccount {
 
     /**
      * Constructor for the BankAccount Object. Acts as a master constructor.
+     *
      * @param client represents the client of the bank account.
      * @param accountNumber represents the accountNumber of the bank account.
      * @param accountOpened represents the date the account was opened.
@@ -59,6 +60,7 @@ public class BankAccount {
 
     /**
      * Alternative Constructor for the bankAccount Object, with accountClosed as null.
+     *
      * @param client represents the client of the bank account.
      * @param accountNumber represents the accountNumber of the bank account.
      * @param accountOpened represents the date the account was opened.
@@ -72,60 +74,71 @@ public class BankAccount {
         this(client, accountNumber, accountOpened, null, pin);
     }
 
-
     /*
-     * Validator or the pin.
+     * Validates the PIN.
      * Constraints:
-     *  - Cannot be Null
-     * @param pin is the pin of the account.
+     *  - Cannot be lesser than MIN_PIN_NUM
+     *  - Cannot be greater than MAX_PIN_NUM
+     *
+     * @param pin to be validated
      */
-    private void validatePin(int pin)
+    private void validatePin(final int pin)
     {
         if (pin >= MAX_PIN_NUM ||
-            pin <= MIN_PIN_NUM)
+                pin <= MIN_PIN_NUM)
         {
             throw new IllegalArgumentException("Pin not within valid digit range; Invalid pin.");
         }
-
     }
 
     /*
-     * Validates accountClosed date.
+     * Validates the account closed date.
      * Constraints:
-     *  - Cannot be before the account was opened.
-     * @param accountClosed is the date the account was closed, if it was closed.
-     * @param accountOpened is the date that the account was opened.
+     *  - Cannot be before the account opened date
+     *
+     * @param accountClosed to be validated
+     * @param accountOpened to compare against
      */
-    private void validateAccountClosed(Date accountClosed, Date accountOpened) {
-        if (accountClosed.getYYYYMMDD().compareTo(accountOpened.getYYYYMMDD()) < INVALID_ACCOUNT_DELETION_DATE) {
+    private void validateAccountClosed(final Date accountClosed,
+                                       final Date accountOpened)
+    {
+        if (accountClosed != null && accountClosed.getYYYYMMDD().compareTo(accountOpened.getYYYYMMDD()) < INVALID_ACCOUNT_DELETION_DATE)
+        {
             throw new IllegalArgumentException("Account closed before account opened. Invalid dates.");
         }
     }
 
     /*
-     * Validates accountOpened date.
-     * Constraints
-     *  - Cannot be Null.
-     *  - Cannot be past account Closed date.
-     * @param accountOpened is the date the account was opened.
-     * @param accountClosed is the date the account was closed.
+     * Validates the account opened date.
+     * Constraints:
+     *  - Cannot be null
+     *  - Cannot be after the account closed date
+     *
+     * @param accountOpened to be validated
+     * @param accountClosed to compare against
      */
-    private void validateAccountOpened(Date accountOpened, Date accountClosed) {
-        if (accountOpened == null) {
+    private void validateAccountOpened(final Date accountOpened,
+                                       final Date accountClosed)
+    {
+        if (accountOpened == null)
+        {
             throw new IllegalArgumentException("AccountOpened date cannot be null");
-        } else
-        if (accountClosed != null &&
-                accountOpened.getYYYYMMDD().compareTo(accountClosed.getYYYYMMDD()) > INVALID_ACCOUNT_CREATION_DATE) {
+        }
+
+        else if (accountClosed != null &&
+                accountOpened.getYYYYMMDD().compareTo(accountClosed.getYYYYMMDD()) > INVALID_ACCOUNT_CREATION_DATE)
+        {
             throw new IllegalArgumentException("Account opened after account closed. Invalid dates.");
         }
     }
 
     /*
-     * Validates Account number.
-     * Constraints
-     *  - Cannot be null.
-     *  - Not within defined min to max account number lengths.
-     * @param accountNumber is the ID differentiating accounts.
+     * Validates the account number.
+     * Constraints:
+     *  - Cannot be null
+     *  - Length must be between MIN_ACCOUNT_NUM_LENGTH and MAX_ACCOUNT_NUM_LENGTH
+     *
+     * @param accountNumber to be validated
      */
     private void validateAccountNumber(final String accountNumber)
     {
@@ -135,7 +148,7 @@ public class BankAccount {
         }
 
         if (!(accountNumber.length() == MIN_ACCOUNT_NUM_LENGTH) &&
-            !(accountNumber.length() == MAX_ACCOUNT_NUM_LENGTH))
+                !(accountNumber.length() == MAX_ACCOUNT_NUM_LENGTH))
         {
             throw new IllegalArgumentException("Account Number is not within" +
                     MIN_ACCOUNT_NUM_LENGTH +
@@ -146,12 +159,13 @@ public class BankAccount {
     }
 
     /*
-     * Validates the bankClient.
-     * Constraints
-     *  - cannot be null.
-     * @param client is the bank account's owner.
+     * Validates the bank client.
+     * Constraints:
+     *  - Cannot be null
+     *
+     * @param client to be validated
      */
-    private void validateBankClient(BankClient client)
+    private void validateBankClient(final BankClient client)
     {
         if (client == null)
         {

@@ -2,14 +2,9 @@ package ca.bcit.comp2522.bank;
 
 /**
  * Represents the name of a person.
- *
- * @author Kiet Tran
- * @author Umanga Bagai
- *
- * @version 1.0
  */
-public class Name {
-
+public class Name
+{
     private final static int MAX_NAME_LEN = 150000;
 
     private final String firstName;
@@ -18,85 +13,74 @@ public class Name {
     private final char lastInitial;
 
     /**
-     * This constructs the Name object.
-     * @param firstName the first name of the name object.
-     * @param lastName the last name of the name object.
+     * Constructs a Name object with proper capitalization applied to both names.
+     *
+     * @param firstName the first name of the person
+     * @param lastName the last name of the person
      */
     public Name(final String firstName,
                 final String lastName)
     {
         validateFullName(firstName, lastName);
 
-        StringBuilder firstNameFirstLetterCapitalize;
-        StringBuilder lastNameFirstLetterCapitalize;
-
-        firstNameFirstLetterCapitalize = new StringBuilder();
-        lastNameFirstLetterCapitalize = new StringBuilder();
-
         this.firstInitial = Character.toUpperCase(firstName.charAt(0));
-
-        firstNameFirstLetterCapitalize.append(firstName.toLowerCase());
-        firstNameFirstLetterCapitalize.setCharAt(0, this.firstInitial);
-
-        this.firstName = firstNameFirstLetterCapitalize.toString();
-
         this.lastInitial = Character.toUpperCase(lastName.charAt(0));
 
-        lastNameFirstLetterCapitalize.append(lastName.toLowerCase());
-        lastNameFirstLetterCapitalize.setCharAt(0, this.lastInitial);
-
-        this.lastName = lastNameFirstLetterCapitalize.toString(); // Initializes last name with proper capitalization.
+        this.firstName = capitalizeName(firstName);
+        this.lastName = capitalizeName(lastName);
     }
 
     /*
-     * Validator method for both the first and last name.
-     * Constraints
-     * - Cannot have the name "admin" for either the first or last name
-     * - Cannot be null for either the first or last name
-     * - Cannot have Blank name (Blank argument)
-     * - Cannot have a name longer then 45 characters
+     * Validates both the first and last name.
+     * Constraints:
+     *  - Cannot be null
+     *  - Cannot be blank
+     *  - Cannot be longer than MAX_NAME_LEN
+     *  - Cannot be "admin" or "administrator"
+     *
+     * @param firstName to be validated
+     * @param lastName to be validated
      */
     private final void validateFullName(final String firstName,
-                                        final  String lastName)
+                                        final String lastName)
     {
         if (firstName.equalsIgnoreCase("admin") ||
-            lastName.equalsIgnoreCase("admin") ||
-            firstName.equalsIgnoreCase("administrator")||
-            lastName.equalsIgnoreCase("administrator"))
-
+                lastName.equalsIgnoreCase("admin") ||
+                firstName.equalsIgnoreCase("administrator") ||
+                lastName.equalsIgnoreCase("administrator"))
         {
             throw new IllegalArgumentException("Name cannot be admin or administrator");
         }
 
         if (firstName == null ||
-            firstName.isBlank() ||
-            firstName.length() > MAX_NAME_LEN)
-
+                firstName.isBlank() ||
+                firstName.length() > MAX_NAME_LEN)
         {
-            throw new IllegalArgumentException("First name is null or Blank");
+            throw new IllegalArgumentException("First name is null or blank");
         }
 
         if (lastName == null ||
-            lastName.isBlank() ||
-            lastName.length() > MAX_NAME_LEN)
-
+                lastName.isBlank() ||
+                lastName.length() > MAX_NAME_LEN)
         {
-            throw new IllegalArgumentException("Last name is null or Blank");
+            throw new IllegalArgumentException("Last name is null or blank");
         }
     }
 
     /**
-     * Returns the full name.
-     * @return the full name.
+     * Returns the full name as a single string.
+     *
+     * @return the first and last name separated by a space
      */
     public final String getFullName()
     {
-        return firstName + " " + lastName;
+        return this.firstName + " " + this.lastName;
     }
 
     /**
-     * Returns the first name of the full name.
-     * @return firstName is the first name.
+     * Returns the first name.
+     *
+     * @return the first name
      */
     public final String getFirst()
     {
@@ -104,8 +88,9 @@ public class Name {
     }
 
     /**
-     * Returns the last name of the full name.
-     * @return the lastName is the last name.
+     * Returns the last name.
+     *
+     * @return the last name
      */
     public final String getLast()
     {
@@ -113,8 +98,9 @@ public class Name {
     }
 
     /**
-     * Forms the initials of the given name.
-     * @return the initials of the full name
+     * Returns the initials of the full name in the format F.L.
+     *
+     * @return the initials string
      */
     public final String getInitial()
     {
@@ -134,8 +120,9 @@ public class Name {
     }
 
     /**
-     * Forms the initials of the given name.
-     * @return the full name reverse
+     * Returns the full name with characters in reverse order.
+     *
+     * @return the reversed full name string
      */
     public final String getReverseName()
     {
@@ -155,16 +142,17 @@ public class Name {
     }
 
     /**
-     * Produces a detailed string regarding the name, including first and last name, and its initials.
-     * @return details
+     * Returns a detailed string including the first name, last name, and initials.
+     *
+     * @return the formatted details string
      */
     public final String getDetails()
     {
-        StringBuilder detailParser;
-        String firstName;
-        String lastName;
-        String firstInitial;
-        String lastInitial;
+        final StringBuilder detailParser;
+        final String firstName;
+        final String lastName;
+        final String firstInitial;
+        final String lastInitial;
 
         detailParser = new StringBuilder();
         firstName = "First Name: " + this.firstName;
@@ -178,5 +166,17 @@ public class Name {
         detailParser.append(lastInitial);
 
         return detailParser.toString();
+    }
+
+    private final String capitalizeName(final String name)
+    {
+        final StringBuilder capitalizer;
+
+        capitalizer = new StringBuilder();
+
+        capitalizer.append(name.toLowerCase());
+        capitalizer.setCharAt(0, Character.toUpperCase(name.charAt(0)));
+
+        return capitalizer.toString();
     }
 }
